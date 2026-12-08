@@ -19,12 +19,13 @@ LOCK_NAME = ".agent-core.lock.json"
 PUBLIC_FILES = {
     "AGENTS.md", ".codex/config.toml", ".agent-core/LICENSE",
     ".agent-core/CONFIGURATION.md", ".agent-core/ROLES.md",
-    ".agent-core/VARIANTS.md",
+    ".agent-core/VARIANTS.md", ".agent-core/registry.json",
 }
 PUBLIC_PREFIXES = (
     ".agents/skills/", ".codex/agents/", ".agent-core/templates/",
     ".agent-core/profiles/",
 )
+PUBLIC_ROLE_PATH = re.compile(r"\.agent-core/roles/[a-z][a-z0-9_]*\.json")
 MAX_FILE_SIZE = 2 * 1024 * 1024
 MAX_MANAGED_FILES = 2000
 
@@ -78,7 +79,9 @@ def verify(root: Path) -> int:
         if (not re.fullmatch(r"[A-Za-z0-9_./-]+", relative)
                 or parsed.is_absolute() or relative != parsed.as_posix()
                 or any(part in {"..", ".git"} for part in parsed.parts)
-                or not (relative in PUBLIC_FILES or relative.startswith(PUBLIC_PREFIXES))):
+                or not (relative in PUBLIC_FILES
+                        or relative.startswith(PUBLIC_PREFIXES)
+                        or PUBLIC_ROLE_PATH.fullmatch(relative))):
             raise ValueError("unsafe or non-public managed path")
         if relative.casefold() in folded:
             raise ValueError("case-colliding managed paths")

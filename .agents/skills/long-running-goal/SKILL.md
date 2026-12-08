@@ -10,7 +10,10 @@ description: Use when work should proceed in milestones with durable checkpoints
 - Nutze wenige überprüfbare Meilensteine. Der Aufgabenstand nennt Ziel,
   erledigt/offen, Dateien/Commit, tatsächliche Prüfungen und Freigaben,
   kumulative Versuche, wichtige eigene temporäre Ressourcen und nächsten
-  sicheren Schritt. Nutze bei Bedarf die vorhandene HANDOFF-Vorlage.
+  sicheren Schritt. Für delegierte Pakete hält die HANDOFF-Vorlage Profil,
+  Job/Quittung, Kandidat, Zuständigkeit und Reviewstand fest. Vor Neuvergabe
+  ausstehende Wirkung und verspätete Ergebnisse nachlesen. Das Verfahren
+  zur Vergabe und Korrektur steht in `budget-aware-orchestration`.
 - Nach einem Meilenstein und vor einer absehbaren Unterbrechung kurz aktualisieren.
   Eine normale Markdownnotiz genügt; kein Store, Zustandsautomat oder Dienst.
 - Bei Fortsetzung zuerst aktuellen Stand lesen. Prüfe Git, Dateien, externe

@@ -1,9 +1,18 @@
 ---
 name: worktree-safety
-description: Use when work must distinguish a linked worktree from the primary checkout, protect independent work and verify applicable authorization for each effect.
+description: Use when work must distinguish actual No Project tasks, linked worktrees and primary checkouts, protect independent work and verify applicable authorization for each effect.
 ---
 
 # Worktree sicher zuordnen
+
+Prüfe zuerst den Geltungsbereich nach den allgemeinen Consumer-AGENTS:
+Tatsächliches "No Project" ohne Projekt-/Repositorybezug benötigt keinen
+Worktree und keine künstlichen Git-Artefakte. Prüfe Auftrag, Arbeitsort und
+Zielpfade; auch absolute Pfade, `git -C` oder ein späterer Verzeichniswechsel
+können in ein Repository führen. Ein fehlender Git-Befehl, Zugriffsfehler oder
+defekte Git-Metadaten belegen keinen Nicht-Repo-Kontext. Kläre solche Fehler
+gezielt; bestätigtes No Project ist keine unbekannte Worktree-Topologie.
+Die folgenden Git-Schritte gelten bei tatsächlichem Repositorybezug.
 
 1. Repositorywurzel, absolutes Git-Verzeichnis und gemeinsames Git-Verzeichnis
    lesend bestimmen (`git rev-parse`); `git worktree list --porcelain` ergänzen.

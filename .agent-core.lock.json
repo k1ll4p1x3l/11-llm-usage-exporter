@@ -3,7 +3,7 @@
   "managed_files": {
     ".agent-core/CONFIGURATION.md": {
       "mode": "0644",
-      "sha256": "c246408ab7e16d7ac8c19654ea27556823dab0b055358b62dde2b5d5632690d8"
+      "sha256": "ecfdb5b63889a86319d359606d2e4f94387769bf226be1c8e2b13ec6291407dc"
     },
     ".agent-core/LICENSE": {
       "mode": "0644",
@@ -11,11 +11,11 @@
     },
     ".agent-core/ROLES.md": {
       "mode": "0644",
-      "sha256": "267d48baa4947857a9ed970a389364d80106188acc80a7740c7b6a1084ea498f"
+      "sha256": "52816fa35076454374b41809449d0230c2c5594178901774b54fe04277da04f6"
     },
     ".agent-core/VARIANTS.md": {
       "mode": "0644",
-      "sha256": "7b4a3b54d70143fca5e06a6c924f108c38d4621fd86b3eb5623c15afc351b157"
+      "sha256": "5cda37ecca77899a8588e8c05da93eaa33f24343b6885bb3869cb8bfac324ec1"
     },
     ".agent-core/profiles/coordinator_deep.config.toml": {
       "mode": "0644",
@@ -33,13 +33,129 @@
       "mode": "0644",
       "sha256": "bf8277fd9bb3181c70f9cb8da4a0cb088ae9aff78d9075b6c8bbd275f82dba73"
     },
+    ".agent-core/registry.json": {
+      "mode": "0644",
+      "sha256": "71d2c75aeeddeb57239ac3b4ead597014c84cfb3a153e21b9b47c928f9b2d291"
+    },
+    ".agent-core/roles/automation_planner.json": {
+      "mode": "0644",
+      "sha256": "624c0f6a42a214d85ba8edbc22a1cd7f374cb57269380415449e79ed9821028c"
+    },
+    ".agent-core/roles/ci_cd_worker.json": {
+      "mode": "0644",
+      "sha256": "e64ec077ad41eb294ab3bec958c6c82ac981b54b377f90019e0c6f460a92554d"
+    },
+    ".agent-core/roles/code_heavy_worker.json": {
+      "mode": "0644",
+      "sha256": "8a1d4dc470f88a25d831e06895f4df5ced15129fabfec26232e43d32830a1816"
+    },
+    ".agent-core/roles/code_mapper.json": {
+      "mode": "0644",
+      "sha256": "271290bf864e660a0421b0a34e30f9ddf6bae3416a0dd2765269764b4a207421"
+    },
+    ".agent-core/roles/code_medium_worker.json": {
+      "mode": "0644",
+      "sha256": "e8c0998651e1ff14d2a31db207b6e4af437f774a3e0d334111441f9275537363"
+    },
+    ".agent-core/roles/code_review_gate.json": {
+      "mode": "0644",
+      "sha256": "794b7a5192fac4f3a66c4817e173f92553f4274a42a870a4150a8ef974db7888"
+    },
+    ".agent-core/roles/code_simple_worker.json": {
+      "mode": "0644",
+      "sha256": "b5edacc30bcc81cd332dbab311140371e072842814f722562b4bdba4852b2c4b"
+    },
+    ".agent-core/roles/code_test_triage.json": {
+      "mode": "0644",
+      "sha256": "8106190a9cf5606e26ed40ac3e4a241743fd67d6ab698ac5d23fb84453a0f111"
+    },
+    ".agent-core/roles/data_analyst.json": {
+      "mode": "0644",
+      "sha256": "df7a8e226a6d16be92a583c03295d861b075a52bd98a1cbc35ea3f704e9e231d"
+    },
+    ".agent-core/roles/data_quality_auditor.json": {
+      "mode": "0644",
+      "sha256": "5abf6ec00230f52a8332395cd90811ad28a70d2663006bf45312fa670c41db04"
+    },
+    ".agent-core/roles/decision_analyst.json": {
+      "mode": "0644",
+      "sha256": "ef76e503156522c10ef2d392e972c2f7394c8bdcfd8683da98719e4a439c7a99"
+    },
+    ".agent-core/roles/docs_writer.json": {
+      "mode": "0644",
+      "sha256": "2d8f6ade8611c5084d969dd695963782a56b0692a28f2e251f07d8a01ee3f066"
+    },
+    ".agent-core/roles/homelab_critical_patch_author.json": {
+      "mode": "0644",
+      "sha256": "2e92d131ef1d4a373af92f03a7486ea202987d16ad6625d0ce13a494cfe1b32e"
+    },
+    ".agent-core/roles/homelab_critical_planner.json": {
+      "mode": "0644",
+      "sha256": "9f5395af3ee6c5e30f5f30c720146b316ab0ee4f08a6513d47c8ce4148a38288"
+    },
+    ".agent-core/roles/homelab_inventory.json": {
+      "mode": "0644",
+      "sha256": "7d08814b9ffdee4a37b2b70f5eaa4673b2fdcf84ab6afbc9a20061226f3210bb"
+    },
+    ".agent-core/roles/homelab_light_worker.json": {
+      "mode": "0644",
+      "sha256": "517c359c1713a29835e1f3b7714e31ba8fd0bcc7f12703d542ce37ed888b20b8"
+    },
+    ".agent-core/roles/homelab_log_triage.json": {
+      "mode": "0644",
+      "sha256": "2550201b3661d84ba2348650f1d95698f68442950babbe048771fcb7fd91513f"
+    },
+    ".agent-core/roles/homelab_security_reviewer.json": {
+      "mode": "0644",
+      "sha256": "522c1fd18df185d87c3d315bc22da51fa518fe1e029506cf5b18d2e3384b3eb0"
+    },
+    ".agent-core/roles/homelab_service_worker.json": {
+      "mode": "0644",
+      "sha256": "aac21b8e5137ee8fc978f870d42e68140db61f9ec5626f27ffcef9b98c8e66c0"
+    },
+    ".agent-core/roles/long_context_summarizer.json": {
+      "mode": "0644",
+      "sha256": "b803e9495c2079d1eac5d106c8540a610a7d22d3576c861031991b62ffdd35c3"
+    },
+    ".agent-core/roles/project_planner.json": {
+      "mode": "0644",
+      "sha256": "111026ca9ccf762aba468130400f6bd376ca2160cb86a030f38cf25162ed7b3c"
+    },
+    ".agent-core/roles/repo_bootstrapper.json": {
+      "mode": "0644",
+      "sha256": "f846bfebc4765a6c441fba5577ad613ab84fa498e73af711e17e1681e3ec45f3"
+    },
+    ".agent-core/roles/requirements_analyst.json": {
+      "mode": "0644",
+      "sha256": "079ddb73a7e0d6ae76a0400e8bf143546139a9b0fccdae29c5ba2b0ebb7720c3"
+    },
+    ".agent-core/roles/research_mapper.json": {
+      "mode": "0644",
+      "sha256": "dcf60800fc2951002e3a6aa535495715404aa29aa1bc457aceb927b1798cf3f7"
+    },
+    ".agent-core/roles/security_secret_scanner.json": {
+      "mode": "0644",
+      "sha256": "57ec3c6761289d7aaa76cae85bd74fffaa63fb9c16cb02e2a1316896eb795f0a"
+    },
+    ".agent-core/roles/source_reliability_reviewer.json": {
+      "mode": "0644",
+      "sha256": "0893c8094de083d5212ce6a713c220219e127f090f15a3e55c9e2bbcf3c2b93c"
+    },
+    ".agent-core/roles/writing_architect.json": {
+      "mode": "0644",
+      "sha256": "0e465a7145222799d971113d5c3759f44bfd0e1dc30beb9791165e18e0c15fb2"
+    },
+    ".agent-core/roles/writing_editor.json": {
+      "mode": "0644",
+      "sha256": "85b3022d38d7b120b8d53f305dc16e35f999800ca0634fb159f6b1f960a7d7c3"
+    },
     ".agent-core/templates/APPROVAL.md": {
       "mode": "0644",
       "sha256": "d6979734951549d264ce2ca14cc89a95fc3b095bfcfac4d040e57caa7c9c0bf2"
     },
     ".agent-core/templates/HANDOFF.md": {
       "mode": "0644",
-      "sha256": "3339e0476d581ae23ae6d9adc0c38371ebd6b233a8f51c7f6d9768ad570c6dfa"
+      "sha256": "11c8e4eb672af7708f4db217291cc6700091c350ed4a2bd6400a203d64fc8507"
     },
     ".agent-core/templates/HOMELAB_APPROVAL_CHANGE_TEMPLATE.md": {
       "mode": "0644",
@@ -79,7 +195,7 @@
     },
     ".agents/skills/autonomous-run/SKILL.md": {
       "mode": "0644",
-      "sha256": "ff2c1c59bec96b1a7ba2f7709138722170278e5f9ae5c979b08a66f2e79c10cf"
+      "sha256": "122134af4470b824d9941e81e633ca6965e962a3a7d089f0b860e4b6fbce142e"
     },
     ".agents/skills/backup-restore-validation/SKILL.md": {
       "mode": "0644",
@@ -87,7 +203,7 @@
     },
     ".agents/skills/budget-aware-orchestration/SKILL.md": {
       "mode": "0644",
-      "sha256": "515f09b93caedb1578fb7d7dd5856b98d3406516505b5aa1548a86f82688464a"
+      "sha256": "c07bcdae7d3abfd697aabb9368d3e23461099e2551ed7d6bbc2e6114c72aa14c"
     },
     ".agents/skills/code-change/SKILL.md": {
       "mode": "0644",
@@ -103,7 +219,7 @@
     },
     ".agents/skills/git-change-lifecycle/SKILL.md": {
       "mode": "0644",
-      "sha256": "f9ecb3fcb6bdbbe34912ada74426a2fb22143b325facb69f639e89580490aed5"
+      "sha256": "b44869de886618f23303439602f2235e231af4b3cd272297120ae067339d1145"
     },
     ".agents/skills/git-change-lifecycle/agents/openai.yaml": {
       "mode": "0644",
@@ -139,7 +255,7 @@
     },
     ".agents/skills/long-running-goal/SKILL.md": {
       "mode": "0644",
-      "sha256": "fbda91bd9129e5aaae1dc30f9a7b2ae12760f6fe667a56acbd124738addc158b"
+      "sha256": "aa2942e681baffc37e006cf82a59f579d3dd5c1a1c106f937fafab5f8af9cf23"
     },
     ".agents/skills/observability-and-runbooks/SKILL.md": {
       "mode": "0644",
@@ -147,7 +263,7 @@
     },
     ".agents/skills/repo-bootstrap/SKILL.md": {
       "mode": "0644",
-      "sha256": "781dcdacc6af1103b2b6c6c37c5d08e33abac1b89c8c08a9c008a81019708a8a"
+      "sha256": "a13bf6d4c2994c96ee502247e179996158a2682fa8107d389b287bd91ff978ab"
     },
     ".agents/skills/research-dossier/SKILL.md": {
       "mode": "0644",
@@ -159,7 +275,7 @@
     },
     ".agents/skills/worktree-safety/SKILL.md": {
       "mode": "0644",
-      "sha256": "b7de5808d117747be75f968c824bc17f10382861b6334387ce665943ba30db08"
+      "sha256": "9a85a9bf31426ee22ff5826c3a5a0fe26ae0083b1becdd3556ad92f66c37d4f9"
     },
     ".agents/skills/writing-project/SKILL.md": {
       "mode": "0644",
@@ -315,7 +431,7 @@
     },
     "AGENTS.md": {
       "mode": "0644",
-      "sha256": "a842af7b3d5ceb6e24c281beb4e9861450a1be413e16e1b8404bd59c7d54bfee"
+      "sha256": "6da6b998f770c4c9d491da4b848c4ffdf4eb684faebc41df5dba1bce4aa92ed0"
     }
   },
   "profile": "public"

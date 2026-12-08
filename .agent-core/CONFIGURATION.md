@@ -6,10 +6,11 @@ Die tatsächlich laufende Host-/Clientkonfiguration ist gesondert zu prüfen.
 
 ## Quellen und Dateien
 
-Im Autorenrepository liegen Rolle, Alias, Aufgabe und konkrete Variantenwahl
-unter `orchestration/roles/`. Die Registry enthält den Modellkatalog und die
-festen Parentprofile. Die kurze [Rollenübersicht](ROLES.md) führt zur jeweiligen
-nativen Definition und zur Begründung der angebotenen Auswahl.
+Die [Rollenübersicht](ROLES.md) führt zu neutralen Fachrollen unter `roles/`.
+Lies nur die ausgewählte Rolle. Das Autorenrepository liefert dieselben
+Rollenbytes aus `orchestration/roles/`. `registry.json` bindet die Rollen an
+Modelle und dokumentiert separate Laufzeit- und Ausführungsprofile. Der
+[Codex-Katalog](VARIANTS.md) zeigt die daraus erzeugten nativen Bindungen.
 
 Die Lieferung enthält 28 fachliche Basisrollen und gezielte Varianten in
 `.codex/agents/`. Die Projektbasis `.codex/config.toml` hält die aktiven
@@ -22,6 +23,42 @@ gewählte Benutzerkonfiguration unterstützt Codex separate Dateien
 `<profil>.config.toml` im Codex-Benutzerverzeichnis und die Auswahl mit
 `--profile`. Die Projektbasis setzt keinen Parent-Modellpin.
 [Codex-Profile](https://learn.chatgpt.com/docs/config-file/config-advanced)
+
+## Rollen und Ausführungsprofile
+
+Eine Fachrolle beschreibt Aufgabe, Instruktionen, Quellenbedarf und Aufgabenart.
+`analysis` benötigt Zugriff auf die freigegebenen Befunde und liefert ein
+prüfbares Ergebnis. `artifact` benötigt zusätzlich einen begrenzten Schreibweg
+und passende Prüfwerkzeuge. `authorized_live` umfasst Rollen mit möglicher
+Livewirkung und verlangt dafür einen separat gedeckten Ausführungsweg.
+Vor Vergabe prüfen, ob Originalquellen, Kontext, Werkzeuge, Schreibgrenzen
+und Abnahmekriterien für die konkret zugeschnittene Aufgabe erreichbar sind.
+
+- `codex_session` bindet Fachrollen über die Codex-Registry an native Modelle
+  und Effort. Bei T3 wird eine angebotene, kompatible Instanz ausdrücklich
+  ausgewählt. Die Modellwahl für den Auftrag ändert das Parentmodell nicht.
+- `local_file_job` verweist auf den vorhandenen dateibasierten Adapter des
+  Consumers. Er ist nur in einem ausdrücklich konfigurierten und zulässigen
+  Ausführungskontext nutzbar. Unbekannte und vollständig beim Anbieter gehostete
+  Kontexte haben keinen lokalen Aufrufweg. Der Consumer führt Adapterpfad,
+  Modellprofil, Identitäten, Zielbindung und den wirksamen Status.
+
+Der lokale Adapter übernimmt die freigegebenen Eingaben und festen Prüfungen,
+liefert Jobkennung, Quittung und einen Kandidaten mit Artefaktbezug und erlaubt
+eine neue Korrekturaufgabe mit demselben Prüfmaßstab. Eine verwertbare
+Reviewabgabe kann mit einem Fehlerstatus ankommen. Bei Transportfehlern zuerst
+Quittung und Kandidat prüfen. Unterstützte Aufruf-, Status- und Abbruchwege
+stehen in der Consumer-Dokumentation. Ein Modellname in Codex-TOML startet
+keine separate Laufzeit. Lokale Thinking-Parameter folgen dem lokalen Profil.
+
+Für ein zusätzliches Codex-Modell den überprüften Modell-/Efforteintrag und die
+konkrete Rollenbindung ergänzen. Für eine andere Laufzeit bliebe die Fachrolle
+`code_simple_worker` gleich. Ein Claude-Code-Renderer würde daraus etwa
+`.claude/agents/code-simple-worker.md` erzeugen, die Felder `name` und
+`description` in YAML-Frontmatter setzen und `instructions` als Markdown-Text
+ausgeben. Modellalias, Effort, Toolauswahl und Rechte wären eigene native
+Bindungsentscheidungen. Dieses statische Beispiel liefert keine Claude-Datei.
+[Claude-Code-Subagenten](https://code.claude.com/docs/en/sub-agents)
 
 ## Geltung und Priorität
 
@@ -38,6 +75,25 @@ eine passende angebotene Variante. `name`, `description` und
 Modell und Effort. Die Root-Sitzung bestimmt die wirksamen nativen Grenzen
 und den Service-Tier der Children.
 [Subagentenreferenz](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+
+## No Project und Worktree-Pflicht
+
+Die [allgemeinen Agentenregeln](../AGENTS.md#worktree-pflicht-und-no-project)
+nehmen tatsächliche Aufgaben ohne Projekt-/Repositorybezug von der Worktree-Pflicht
+aus. Diese Scopeentscheidung gilt unabhängig von der Oberfläche, etwa Codex
+CLI/App, T3 Code oder einem GitHub-Zugriffsweg. Sie verlangt weder ein künstliches
+Projekt noch Git-Artefakte für eine freigegebene Ad-hoc-Aufgabe.
+
+Bei einem installierten Worktree-/Git-Guard zählt dessen wirksame Fassung und
+die tatsächliche Zuordnung der Arbeits- und Zielpfade. Ein Nicht-Repo-Start
+oder UI-Label darf spätere Repo-Schreibziele nicht pauschal freigeben. Bei einer
+unerwarteten Sperre Hookpfad, Version und Zielzuordnung prüfen; keine Guards
+abschalten oder eigene Freigabemarker als Ersatz verwenden.
+
+Für Sitzungen ohne Projekt sind die tatsächlich geladenen Benutzerregeln und
+globalen Skills maßgeblich. Eine Änderung in dieser Definitionsquelle aktiviert
+sie nicht automatisch auf einem Host. Ihre spätere Übernahme bleibt vom
+Sourceabschluss getrennt; daraus folgt kein neuer Gesamt-Rollout.
 
 ## T3 Code und delegierte Aufgaben
 
