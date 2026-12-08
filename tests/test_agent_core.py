@@ -44,9 +44,11 @@ class AgentCoreLockTests(unittest.TestCase):
 
     def test_current_public_lock_and_unmanaged_file_pass(self) -> None:
         (self.root / "README.md").write_text("consumer-owned content\n")
+        self.add_file(".agent-core/registry.json", b"{}\n")
+        self.add_file(".agent-core/roles/code_mapper.json", b"{}\n")
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("2 managed hashes and modes verified", result.stdout)
+        self.assertIn("4 managed hashes and modes verified", result.stdout)
 
     def test_changed_and_missing_managed_file_fail(self) -> None:
         path = self.root / "AGENTS.md"
@@ -93,6 +95,15 @@ class AgentCoreLockTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.managed[relative] = dict(self.managed["AGENTS.md"])
                 self.assertNotEqual(self.run_check().returncode, 0)
+                del self.managed[relative]
+
+    def test_unrelated_files_in_role_directory_fail(self) -> None:
+        for relative in (".agent-core/roles/notes.md", ".agent-core/roles/nested/role.json"):
+            with self.subTest(relative=relative):
+                self.add_file(relative, b"{}\n")
+                result = self.run_check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("unsafe or non-public managed path", result.stderr)
                 del self.managed[relative]
 
     def test_invalid_hash_and_mode_records_fail(self) -> None:
