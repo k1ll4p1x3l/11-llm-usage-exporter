@@ -16,17 +16,30 @@ Consumer-eigene Projektregeln und Fachwissen bleiben lokale Quellen.
 
 ## Arbeiten und delegieren
 
-- Hauptagent verantwortet Ziel, Scope, Integration, Freigaben und Nutzerkontakt.
-  Er führt gedeckte Livearbeit selbst aus oder benennt einen geeigneten Worker.
-  Planer, Patch-Autoren und Reviewer bleiben bei ihrer jeweiligen Aufgabe.
-- Ein Git-Integrator führt Ergebnisse zusammen. Teilaufträge erhalten eindeutige
-  Schreibzuständigkeiten. Delegiere bei konkretem Nutzen nach
-  `budget-aware-orchestration` und der kompakten [Rollenwahl](.agent-core/ROLES.md).
+- Der Hauptagent koordiniert Auftrag, Freigaben, Abnahme und Integration.
+  Bevorzuge geeignete lokale Worker im ausdrücklich konfigurierten Profil.
+  Rollenwahl, Cloudgrund, Korrektur und Failover regelt `budget-aware-orchestration`.
 - Nutze auftragsgerechte Prüfungen und bei mehrteiliger oder folgenreicher Arbeit
   eine unabhängige Prüfung passend zum Restrisiko. Prüfe bei Bedarf tatsächliche
   Wirkung, Datenerhalt, Recovery und Abschlussreste. Für kleine deterministisch
   prüfbare Änderungen genügt die passende Prüfung. Fachreview, native
   Aktionsprüfung und vorgeschriebener menschlicher Review erfüllen eigene Gates.
+
+## Worktree-Pflicht und No Project
+
+- Die Worktree-Pflicht gilt für Arbeit in einem Projekt oder Repository.
+  Tatsächliche Aufgaben außerhalb beider Kontexte ("No Project") dürfen im
+  freigegebenen Umfang vollständig ohne Worktree erledigt werden, einschließlich
+  Diagnose, Fehlerbehebung sowie Datei- und Konfigurationsänderungen. Dafür keine
+  künstliche Repository-/Projektanlage, Branches, Commits, PRs oder Repo-Dokumentation verlangen.
+- Entscheidend sind Auftrag, tatsächlicher Arbeitsort und betroffene Zielpfade.
+  Die UI-Bezeichnung "No Project" oder ein Start außerhalb eines Repositories
+  allein nimmt Zugriffe auf ein tatsächliches Projekt/Repository nicht aus.
+  Rein lesende Einsicht benötigt weiterhin keinen eigenen Branch/Worktree.
+  Unklare Zuordnung gezielt nach `worktree-safety` klären.
+- Sobald Projekt-/Repositoryarbeit hinzukommt, gelten vor der entsprechenden
+  Schreibarbeit die normalen Git-/Worktree-Regeln wieder. Sonstige Freigaben,
+  Sandbox-, Sicherheits- und Datenschutzgrenzen bleiben auch bei No Project wirksam.
 
 ## Autorisierung und Git
 
@@ -38,9 +51,10 @@ Consumer-eigene Projektregeln und Fachwissen bleiben lokale Quellen.
   Rückweg. Negative Prüfungen sperren die abhängige Wirkung. Führe gedeckte
   Diagnose, Absicherung, Korrektur, erneute Prüfung und Rücknahme weiter.
 - Ein reiner Analyse- oder Reviewauftrag erlaubt keine Schreibarbeit. Ein
-  konkreter Implementierungsauftrag umfasst, sofern der Nutzer keinen engeren
-  Endpunkt setzt, einen eigenen Topic-Worktree/Branch, Änderungen, passende
-  Prüfungen, kohärente Commits, normalen Push des eigenen Branches und einen
+  konkreter Implementierungsauftrag in einem Repository umfasst, sofern der
+  Nutzer keinen engeren Endpunkt setzt, einen eigenen Topic-Worktree/Branch,
+  Änderungen, passende Prüfungen, kohärente Commits, normalen Push des eigenen
+  Branches und einen
   prüfbereiten Draft-PR. Ein freigegebener vollständiger Ergebnisauftrag umfasst
   die zum vereinbarten Endpunkt gehörende Integration und Bereinigung nach
   `git-change-lifecycle`. Engere Nutzerwünsche sind verbindlich.
@@ -58,8 +72,9 @@ Consumer-eigene Projektregeln und Fachwissen bleiben lokale Quellen.
   sowie Dienstrechte jeweils anhand der tatsächlichen Umgebung.
   Benutzerweite Ausnahmen und Anmeldedaten nicht in die allgemeinen Lieferdateien
   übernehmen; siehe [Konfiguration](.agent-core/CONFIGURATION.md).
-- Arbeite in einem geeigneten Topic-Branch/Worktree und erhalte fremde Änderungen.
-  Nutze explizite Pfade und kohärente Commits. Für den bezeichneten lokalen
+- Arbeite bei Projekt-/Repositoryarbeit in einem geeigneten Topic-Branch/Worktree
+  und erhalte fremde Änderungen. Für tatsächliches No Project gilt die obige Ausnahme.
+  Nutze dabei explizite Pfade und kohärente Commits. Für den bezeichneten lokalen
   Hauptcheckout ist der gedeckte saubere Fast-forward nach bestätigter
   Integration zulässig. Kein direkter Default-Branch-Push, Force-Push oder
   ungefragter Consumer-Fanout.
@@ -89,7 +104,7 @@ Beim entsprechend freigegebenen vollständigen Ergebnisauftrag prüfe die
 Muss-Punkte, sichere dauerhaft benötigte Ergebnisse und Erkenntnisse, bestätige
 die vereinbarte Integration und den bezeichneten lokalen Hauptstand und
 bereinige eigene entbehrliche Aufgabenressourcen auf den tatsächlich beteiligten
-freigegebenen Hosts. Nutze dafür `git-change-lifecycle`. Berichte Ergebnis,
+freigegebenen Hosts. Nutze bei Git-Arbeit `git-change-lifecycle`. Berichte Ergebnis,
 Prüfungen, Löschvollzug und konkrete offene Reste. Ein Zwischenstand, ein
 vorgemerkter Merge, ein settled Thread oder Budgetende belegt keinen Abschluss.
 Beende bei Erfüllung des vereinbarten Umfangs.

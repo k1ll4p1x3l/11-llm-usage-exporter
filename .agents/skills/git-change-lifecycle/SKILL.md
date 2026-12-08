@@ -5,6 +5,12 @@ description: Use for any repository-writing task and for branch creation, milest
 
 # Git-Änderungen und Abschluss
 
+Dieser Git-Ablauf gilt bei tatsächlicher Repositoryarbeit. Für "No Project"
+ohne Projekt-/Repositorybezug gilt die Ausnahme der allgemeinen Consumer-AGENTS:
+den freigegebenen Auftrag ohne Worktree, Repoanlage, Branch, Commit oder PR
+erledigen. Beim Wechsel zu Projekt-/Repositoryarbeit die einschlägigen Regeln
+vor der entsprechenden Schreibarbeit anwenden; `worktree-safety` klärt die Zuordnung.
+
 1. Vor Schreibarbeit Repository, aktuellen Branch, Default-Branch, Worktrees,
    lokalen Diff und gegebenenfalls Upstream lesen. Bei unbekannter Topologie
    oder unabhängigen Änderungen zuerst klären. Read-only braucht keinen Branch.
