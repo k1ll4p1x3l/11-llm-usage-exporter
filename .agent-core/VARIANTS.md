@@ -4,6 +4,21 @@ Die Bindungen gelten für Codex. Die [Basisrollen](ROLES.md)
 beschreiben die Aufgabe unabhängig von der Laufzeit.
 Die konkrete Verfügbarkeit hängt vom Client und vom Konto ab.
 
+## Aktuelle OpenAI-Modelle
+
+Je Familie gilt ausschließlich die aktuellste bestätigte verfügbare Version;
+kein Rückfall auf Vorgänger. Pflege und Katalogabgleich nach der
+[Modellregel](CONFIGURATION.md#aktuelle-openai-modelle).
+
+Quellenabgleich: 2026-12-12.
+
+| Familie | Aktuelle native ID |
+| --- | --- |
+| Astra | `gpt-6.3-astra` |
+| Luna | `gpt-6-luna` |
+| Sol | `gpt-6.2-sol` |
+| Terra | `gpt-6.1-terra` |
+
 ## Standardbindungen
 
 | Rolle | Modell | Effort | Varianten |
@@ -43,7 +58,7 @@ Die konkrete Verfügbarkeit hängt vom Client und vom Konto ab.
 
 | Variante | Modell | Effort | Einsatz |
 | --- | --- | --- | --- |
-| [code_heavy_worker__astra_6_2_high](../.codex/agents/code_heavy_worker__astra_6_2_high.toml) | `gpt-6.2-astra` | `high` | Komplexer Umbau mit mehreren gekoppelten Schnittstellen und schwer prüfbaren Zustandsübergängen. |
+| [code_heavy_worker__astra_6_3_high](../.codex/agents/code_heavy_worker__astra_6_3_high.toml) | `gpt-6.3-astra` | `high` | Komplexer Umbau mit mehreren gekoppelten Schnittstellen und schwer prüfbaren Zustandsübergängen. |
 
 ### code_mapper
 
@@ -61,7 +76,7 @@ Die konkrete Verfügbarkeit hängt vom Client und vom Konto ab.
 
 | Variante | Modell | Effort | Einsatz |
 | --- | --- | --- | --- |
-| [code_review_gate__astra_6_2_high](../.codex/agents/code_review_gate__astra_6_2_high.toml) | `gpt-6.2-astra` | `high` | Folgenreicher Review über mehrere Komponenten mit schwer überprüfbaren Invarianten. |
+| [code_review_gate__astra_6_3_high](../.codex/agents/code_review_gate__astra_6_3_high.toml) | `gpt-6.3-astra` | `high` | Folgenreicher Review über mehrere Komponenten mit schwer überprüfbaren Invarianten. |
 
 ### code_simple_worker
 
@@ -79,7 +94,7 @@ Die konkrete Verfügbarkeit hängt vom Client und vom Konto ab.
 
 | Variante | Modell | Effort | Einsatz |
 | --- | --- | --- | --- |
-| [homelab_critical_planner__astra_6_2_high](../.codex/agents/homelab_critical_planner__astra_6_2_high.toml) | `gpt-6.2-astra` | `high` | Wechselwirkungen kritischer Infrastruktur und unabhängige Recovery-Pfade bei dicht gekoppelten Diensten bewerten. |
+| [homelab_critical_planner__astra_6_3_high](../.codex/agents/homelab_critical_planner__astra_6_3_high.toml) | `gpt-6.3-astra` | `high` | Wechselwirkungen kritischer Infrastruktur und unabhängige Recovery-Pfade bei dicht gekoppelten Diensten bewerten. |
 
 ### writing_editor
 
@@ -95,5 +110,5 @@ Die Dateien sind feste Beispiele für eine ausdrücklich gewählte Sitzung.
 | --- | --- | --- | --- |
 | [coordinator_deep](profiles/coordinator_deep.config.toml) | `gpt-6.2-sol` | `high` | Koordination mehrerer beteiligter Komponenten mit anspruchsvoller Ursachenanalyse. |
 | [coordinator_standard](profiles/coordinator_standard.config.toml) | `gpt-6.2-sol` | `medium` | Normale Koordination mit klar begrenzten Abhängigkeiten. |
-| [quality_build](profiles/quality_build.config.toml) | `gpt-6.2-astra` | `max` | Ausdrücklich gewählte höchste Qualitätsstufe für einen komplexen, schwer überprüfbaren Bauauftrag. |
+| [quality_build](profiles/quality_build.config.toml) | `gpt-6.3-astra` | `max` | Ausdrücklich gewählte höchste Qualitätsstufe für einen komplexen, schwer überprüfbaren Bauauftrag. |
 | [review_deep](profiles/review_deep.config.toml) | `gpt-6.2-sol` | `high` | Vertiefte Prüfung von Anforderungen, Nachweisen und Risiken. |
