@@ -32,9 +32,9 @@ description = "Bearbeitet komplexe Logik, Refactorings und Migrationen im zugewi
 config_file = "agents/code_heavy_worker.toml"
 nickname_candidates = ["Broly"]
 
-[agents.code_heavy_worker__astra_6_2_high]
+[agents.code_heavy_worker__astra_6_3_high]
 description = "Bearbeitet komplexe Logik, Refactorings und Migrationen im zugewiesenen Scope."
-config_file = "agents/code_heavy_worker__astra_6_2_high.toml"
+config_file = "agents/code_heavy_worker__astra_6_3_high.toml"
 nickname_candidates = ["Broly"]
 
 [agents.code_mapper]
@@ -62,9 +62,9 @@ description = "Prüft Änderungen lesend auf Soll-Erfüllung, Korrektheit, Regre
 config_file = "agents/code_review_gate.toml"
 nickname_candidates = ["Piccolo"]
 
-[agents.code_review_gate__astra_6_2_high]
+[agents.code_review_gate__astra_6_3_high]
 description = "Prüft Änderungen lesend auf Soll-Erfüllung, Korrektheit, Regressionen, Sicherheit und fehlende Nachweise."
-config_file = "agents/code_review_gate__astra_6_2_high.toml"
+config_file = "agents/code_review_gate__astra_6_3_high.toml"
 nickname_candidates = ["Piccolo"]
 
 [agents.code_simple_worker]
@@ -117,9 +117,9 @@ description = "Plant kritische Firewall-, DNS-, IAM-, Storage- und Backup-Aender
 config_file = "agents/homelab_critical_planner.toml"
 nickname_candidates = ["Beerus"]
 
-[agents.homelab_critical_planner__astra_6_2_high]
+[agents.homelab_critical_planner__astra_6_3_high]
 description = "Plant kritische Firewall-, DNS-, IAM-, Storage- und Backup-Aenderungen read-only."
-config_file = "agents/homelab_critical_planner__astra_6_2_high.toml"
+config_file = "agents/homelab_critical_planner__astra_6_3_high.toml"
 nickname_candidates = ["Beerus"]
 
 [agents.homelab_inventory]

@@ -3,7 +3,7 @@
   "managed_files": {
     ".agent-core/CONFIGURATION.md": {
       "mode": "0644",
-      "sha256": "ecfdb5b63889a86319d359606d2e4f94387769bf226be1c8e2b13ec6291407dc"
+      "sha256": "bf82020c9282ce157d99656c0b5375106405eba1aa3b1e878e0a6a188b17af6f"
     },
     ".agent-core/LICENSE": {
       "mode": "0644",
@@ -15,7 +15,7 @@
     },
     ".agent-core/VARIANTS.md": {
       "mode": "0644",
-      "sha256": "5cda37ecca77899a8588e8c05da93eaa33f24343b6885bb3869cb8bfac324ec1"
+      "sha256": "12ba4c5b6c29e89fae4945e23304ee124a5c35ba77e22c3c2d2e0b779b9a57c0"
     },
     ".agent-core/profiles/coordinator_deep.config.toml": {
       "mode": "0644",
@@ -27,7 +27,7 @@
     },
     ".agent-core/profiles/quality_build.config.toml": {
       "mode": "0644",
-      "sha256": "28ff389f8210160fea9b1343a81e19a4d00ac74ed60ba840a24a547768bc7e3a"
+      "sha256": "072e524b20a231c0d714b0149e32d1afa89a0b766f3ce4dd864e1ab7468b1537"
     },
     ".agent-core/profiles/review_deep.config.toml": {
       "mode": "0644",
@@ -35,7 +35,7 @@
     },
     ".agent-core/registry.json": {
       "mode": "0644",
-      "sha256": "71d2c75aeeddeb57239ac3b4ead597014c84cfb3a153e21b9b47c928f9b2d291"
+      "sha256": "644fdc9ef78cd5c028944055fa774dc5e17a6850a2fa691188fc65183138e138"
     },
     ".agent-core/roles/automation_planner.json": {
       "mode": "0644",
@@ -203,7 +203,7 @@
     },
     ".agents/skills/budget-aware-orchestration/SKILL.md": {
       "mode": "0644",
-      "sha256": "c07bcdae7d3abfd697aabb9368d3e23461099e2551ed7d6bbc2e6114c72aa14c"
+      "sha256": "bae7d21942dd0092d2f3dc176da6abbbb4f5563e10d61524486d7371bf0bd596"
     },
     ".agents/skills/code-change/SKILL.md": {
       "mode": "0644",
@@ -293,9 +293,9 @@
       "mode": "0644",
       "sha256": "6c83a34d669ab6a41398e3f0d2d87fd2d7f395a41143095aaa3358fe7448ecc5"
     },
-    ".codex/agents/code_heavy_worker__astra_6_2_high.toml": {
+    ".codex/agents/code_heavy_worker__astra_6_3_high.toml": {
       "mode": "0644",
-      "sha256": "e0f7153a292704c559bc1412c64e56bbc4080f1c7ceb8bfea99f6e62e6cac0c6"
+      "sha256": "57af044b67c2c198bdc597a91ca9ec2a876488edb7cf382f808429d3041e57e6"
     },
     ".codex/agents/code_mapper.toml": {
       "mode": "0644",
@@ -317,9 +317,9 @@
       "mode": "0644",
       "sha256": "1c3b5ebb4e32c123e8f42eaf3cf607326450fb6a183d80040bbc61b8edc30bc7"
     },
-    ".codex/agents/code_review_gate__astra_6_2_high.toml": {
+    ".codex/agents/code_review_gate__astra_6_3_high.toml": {
       "mode": "0644",
-      "sha256": "b05019e7ed54d2ee804c23abfb959a1455cc55a02f7dbb42768e4cf43b3aaeb0"
+      "sha256": "65f825108ae30861f0636bc7c6538e6c3b18ab90e21fe6692739da70e54929e4"
     },
     ".codex/agents/code_simple_worker.toml": {
       "mode": "0644",
@@ -361,9 +361,9 @@
       "mode": "0644",
       "sha256": "34f60617c0a9f5843646d8f2568de1c4c4d81462165dbed96b94a0cfa1174d11"
     },
-    ".codex/agents/homelab_critical_planner__astra_6_2_high.toml": {
+    ".codex/agents/homelab_critical_planner__astra_6_3_high.toml": {
       "mode": "0644",
-      "sha256": "1f5db0d8e54ef065da403942726de300f077b5241b1e25967b73b36f1e4ef3dd"
+      "sha256": "4ae59ec36275ef5a3d150f25e9212ff50023be2308835463a8fc799f80c4d0ee"
     },
     ".codex/agents/homelab_inventory.toml": {
       "mode": "0644",
@@ -427,11 +427,11 @@
     },
     ".codex/config.toml": {
       "mode": "0644",
-      "sha256": "15a397f236b8d1ba37019507c16213e8ab5f2bf79934446753dc2baab189ee85"
+      "sha256": "1929dc3e3266524e9e4db70b3f4c413cfcc7bd60db9bf4a8439f0a0a82e3b962"
     },
     "AGENTS.md": {
       "mode": "0644",
-      "sha256": "6da6b998f770c4c9d491da4b848c4ffdf4eb684faebc41df5dba1bce4aa92ed0"
+      "sha256": "5b825dee40cd08102d7024584e8b9897d7f4dffe0f547cb9e24e65820485fea0"
     }
   },
   "profile": "public"

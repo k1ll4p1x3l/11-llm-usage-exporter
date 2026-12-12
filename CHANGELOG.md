@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-12 — Current OpenAI model definitions
+
+Adopt the central definitions from Essentials commit
+`3909070df9ddf6c9f01596d46db0f943cba8444c`. GPT-6.3 Astra replaces Astra 6.2
+in the existing Astra variants and quality-build profile. The latest-version
+policy applies within each intended OpenAI family: Astra 6.3, Sol 6.2,
+Terra 6.1, and Luna 6. Roles, reasoning efforts, speed settings, other providers,
+and local model profiles remain unchanged.
+
 ## 2026-12-08 — Central Agent Core definitions
 
 Sync 108 managed public definitions from Essentials commit

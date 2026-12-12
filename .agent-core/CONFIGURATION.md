@@ -1,6 +1,7 @@
 # Konfiguration und spätere Verwendung
 
-Quellenstand 23.11.2026. Der Produktvergleich bezieht sich auf Codex 0.171.0
+OpenAI-Modellstand 12.12.2026. Der übrige Produktvergleich vom 23.11.2026
+bezieht sich auf Codex 0.171.0
 und T3 Stable v0.1.11, Commit `59651c1761f6c63e9b6056839067066968e6a406`.
 Die tatsächlich laufende Host-/Clientkonfiguration ist gesondert zu prüfen.
 
@@ -23,6 +24,41 @@ gewählte Benutzerkonfiguration unterstützt Codex separate Dateien
 `<profil>.config.toml` im Codex-Benutzerverzeichnis und die Auswahl mit
 `--profile`. Die Projektbasis setzt keinen Parent-Modellpin.
 [Codex-Profile](https://learn.chatgpt.com/docs/config-file/config-advanced)
+
+## Aktuelle OpenAI-Modelle
+
+Für jede beabsichtigte OpenAI-Familie ausschließlich die aktuellste offiziell
+bestätigte und im konkreten Provider verfügbare Version verwenden. Fachrolle,
+Modellfamilie, Effort und Tempo bleiben getrennte Entscheidungen. Ein neues
+Astra ersetzt deshalb die bisherige Astra-Version, nicht Sol, Terra oder Luna.
+Andere Provider und lokale Modellprofile sind von dieser Regel unberührt.
+
+`registry.json` führt unter `codex.openai_model_policy.current` den geprüften
+Stand je Familie; der [Katalog](VARIANTS.md#aktuelle-openai-modelle) zeigt ihn.
+Alte OpenAI-Versionen bleiben weder auswählbare Varianten noch Fallbacks.
+Vor der ersten Auswahl und bei bekannten Modellupdates oder Wiederaufnahme
+nach einer Pause den sichtbaren Katalog der konkreten Instanz abgleichen.
+Ein altes Modell im Picker belegt Verfügbarkeit, nicht Aktualität.
+
+Ist eine neuere bestätigte Version derselben Familie verfügbar, diese über
+einen angebotenen expliziten Auswahlweg mit dem vorgesehenen Effort verwenden.
+Eine veraltete native Rollendatei nicht starten: Ihr Modellpin kann eine
+abweichende Spawnauswahl überstimmen. Stattdessen eine aktualisierte Definition
+oder einen zulässigen Delegationsweg mit expliziter aktueller Modell-ID und
+derselben Rolleninstruktion nutzen. Fehlt der aktuelle Stand oder ein passender
+Effort, die konkrete Grenze melden; kein stiller Rückfall auf einen Vorgänger,
+keine erfundene Modell-ID und keine Umgehung von Quoten oder Rechten.
+Die Modellauswahl ändert keine bereits laufenden Requests oder Hosteinstellungen.
+
+Bei einem neuen Release in der Definitionsquelle den aktuellen Familienstand,
+Modellbeleg und alle betroffenen Bindungen zusammen aktualisieren. Alte
+generierte Varianten und ihre Manifestzeilen gezielt ersetzen, `make generate`
+und `make check` ausführen und den integrierten Commit über den bestehenden
+Dateitransport verteilen. Die Prüfung verwirft nicht aktuelle OpenAI-Einträge,
+doppelte Familien und abweichende native Pins gegen den kuratierten Stand.
+Sie fragt keine externen Kataloge ab. Statische TOMLs aktualisieren sich nicht
+von selbst; ein zukünftiger Release benötigt diesen erneuten Quellenabgleich.
+Historische Prüfberichte behalten ihre damaligen Modellnennungen.
 
 ## Rollen und Ausführungsprofile
 
@@ -52,7 +88,9 @@ stehen in der Consumer-Dokumentation. Ein Modellname in Codex-TOML startet
 keine separate Laufzeit. Lokale Thinking-Parameter folgen dem lokalen Profil.
 
 Für ein zusätzliches Codex-Modell den überprüften Modell-/Efforteintrag und die
-konkrete Rollenbindung ergänzen. Für eine andere Laufzeit bliebe die Fachrolle
+konkrete Rollenbindung ergänzen; bei OpenAI dabei die aktuelle Version derselben
+Familie ersetzen und die obige Modellregel einhalten. Für eine andere Laufzeit
+bliebe die Fachrolle
 `code_simple_worker` gleich. Ein Claude-Code-Renderer würde daraus etwa
 `.claude/agents/code-simple-worker.md` erzeugen, die Felder `name` und
 `description` in YAML-Frontmatter setzen und `instructions` als Markdown-Text
@@ -287,7 +325,8 @@ Einschränkungen und nutze nur bereits erlaubte verfügbare Optionen.
 ## Start und Fortsetzung im Consumer
 
 Lies Auftrag, lokale Regeln und aktuellen Stand. Erhalte explizite
-Modell-, Effort- und Tempowahlen. Nutze nur tatsächlich sichtbare
+Modell-, Effort- und Tempowahlen; für OpenAI gilt die aktuelle Version der
+gewählten Familie nach der obigen Modellregel. Nutze nur tatsächlich sichtbare
 Sitzungsinformationen. Wende bei Fortsetzung `long-running-goal` an.
 Offene Wirkungen und laufende Arbeit müssen vor Wiederholung nachgelesen werden.
 

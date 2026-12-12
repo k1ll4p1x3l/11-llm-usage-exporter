@@ -9,6 +9,10 @@ description: Use when selecting roles and models for native Codex subagents or T
   Berücksichtige Ergebnisqualität, Nacharbeit, Koordination, Nutzerunterbrechungen
   und verfügbare Verbrauchsdaten. Erhalte die explizite Nutzerwahl. Leite aus
   langer Laufzeit keinen hohen Effort oder Anlass zum Tempowechsel ab.
+- Verwende bei OpenAI ausschließlich die aktuellste bestätigte verfügbare
+  Version der vorgesehenen Familie nach `.agent-core/CONFIGURATION.md`,
+  Abschnitt „Aktuelle OpenAI-Modelle“. Kein älterer Pin oder Legacy-Fallback;
+  andere Provider und lokale Modellprofile bleiben unverändert.
 - Nutze gezielte Suchen, vorhandene Dateizuordnungen und aktuelle Kurzstände.
   Prüfungen nur nach relevanter Änderung, echtem Fehler oder offener Frage wiederholen.
 - Geeignete lokale Worker bevorzugen. Bei Clouddelegation den konkreten Grund
@@ -66,6 +70,11 @@ description: Use when selecting roles and models for native Codex subagents or T
    den konkreten Modell-/Effortwert und die aufbereitete Instruktion für
    den nativen Spawn. Für T3 nutze die neutrale Instruktion mit den
    gemeinsamen Abnahmeregeln und der passenden Codex-Bindung.
+   Gleiche OpenAI-Bindungen vor der ersten Auswahl mit dem aktuell angebotenen
+   Familienstand ab. Nutze bei einem neueren bestätigten Modell eine aktuelle
+   Definition oder einen erlaubten expliziten Auswahlweg mit derselben Rolle
+   und demselben Effort. Starte keine veraltete native Rolle, deren Pin die
+   aktuelle Auswahl überstimmen würde. Fehlende Unterstützung konkret melden.
 2. Verwende den nach den wirksamen Provider-/T3-Anweisungen zulässigen Weg.
    Wenn native Subagenten angeboten und passend sind, wähle die konkrete
    registrierte Rolle als `agent_type`. T3 Stable v0.1.11 verlangt `delegate_task`
@@ -73,11 +82,14 @@ description: Use when selecting roles and models for native Codex subagents or T
    eigene Worktrees, Hintergrundaufträge oder ausdrücklich verlangte
    T3-Delegation. Es gelten die aktiven Provideranweisungen.
 3. Bei T3 lies `orchestrator_capabilities` vor der ersten Delegation im Thread;
-   erneut nur nach Fehler oder ausdrücklich geändertem Provider. Prüfe Modell
+   erneut nach Fehler, geändertem Provider, bekanntem Modellupdate oder
+   Wiederaufnahme nach einer Pause. Prüfe Modell
    und Optionen für die konkrete Instanz; suche bei Bedarf im angebotenen
    Modellkatalog weiter. Setze `target.providerInstanceId`, `target.model` und
-   Codex-`target.options.reasoningEffort` ausdrücklich. Verwende die Modell-/
-   Effortwerte der gewählten Rolle und die Options-IDs der aktuellen Fähigkeiten.
+   Codex-`target.options.reasoningEffort` ausdrücklich. Verwende Modell und
+   Effort der gewählten Rolle; ersetze bei OpenAI eine ältere Familienversion
+   durch die aktuellste bestätigte verfügbare Version. Nutze die Options-IDs
+   der aktuellen Fähigkeiten.
    Setze für Standardtempo, sofern angeboten, `target.options.serviceTier`
    auf `default`. Erhalte eine ausdrückliche andere Nutzerwahl anhand der
    angebotenen Werte. Codex-TOML `fast` entspricht dem Request-/T3-Weg

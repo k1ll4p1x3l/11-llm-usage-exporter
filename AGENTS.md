@@ -81,6 +81,11 @@ Consumer-eigene Projektregeln und Fachwissen bleiben lokale Quellen.
 
 ## Ressourcen, Status und Lernen
 
+- Für OpenAI nur die aktuellste bestätigte verfügbare Version der vorgesehenen
+  Modellfamilie verwenden; keine älteren Varianten oder Legacy-Fallbacks.
+  Katalog, native Pins und fehlende Unterstützung nach der
+  [Modellregel](.agent-core/CONFIGURATION.md#aktuelle-openai-modelle) behandeln.
+  Andere Provider und lokale Modelle bleiben davon unberührt.
 - Gezielten Kontext und geeignete Modelle nutzen; Parallelität ist kein Ziel.
   Unbekannte Quoten/Verbrauchswerte offen lassen. Keine Umgehung von Kontingenten,
   erfundenen Einsparungen oder zusätzliche Mess-/Abrechnungsplattform voraussetzen.

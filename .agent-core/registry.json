@@ -54,7 +54,9 @@
           "max"
         ],
         "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-        "accessed": "2026-11-23"
+        "accessed": "2026-12-12",
+        "provider": "openai",
+        "family": "luna"
       },
       "terra_6_1": {
         "native_id": "gpt-6.1-terra",
@@ -68,7 +70,9 @@
           "max"
         ],
         "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
-        "accessed": "2026-11-23"
+        "accessed": "2026-12-12",
+        "provider": "openai",
+        "family": "terra"
       },
       "sol_6_2": {
         "native_id": "gpt-6.2-sol",
@@ -81,10 +85,12 @@
           "max"
         ],
         "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
-        "accessed": "2026-11-23"
+        "accessed": "2026-12-12",
+        "provider": "openai",
+        "family": "sol"
       },
-      "astra_6_2": {
-        "native_id": "gpt-6.2-astra",
+      "astra_6_3": {
+        "native_id": "gpt-6.3-astra",
         "status": "documented",
         "documented_efforts": [
           "low",
@@ -93,8 +99,10 @@
           "xhigh",
           "max"
         ],
-        "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-        "accessed": "2026-11-23"
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "accessed": "2026-12-12",
+        "provider": "openai",
+        "family": "astra"
       }
     },
     "profiles": {
@@ -109,7 +117,7 @@
         "purpose": "Koordination mehrerer beteiligter Komponenten mit anspruchsvoller Ursachenanalyse."
       },
       "quality_build": {
-        "model": "astra_6_2",
+        "model": "astra_6_3",
         "effort": "max",
         "purpose": "Ausdrücklich gewählte höchste Qualitätsstufe für einen komplexen, schwer überprüfbaren Bauauftrag."
       },
@@ -141,7 +149,7 @@
         },
         "variants": [
           {
-            "model": "astra_6_2",
+            "model": "astra_6_3",
             "effort": "high",
             "purpose": "Komplexer Umbau mit mehreren gekoppelten Schnittstellen und schwer prüfbaren Zustandsübergängen."
           }
@@ -183,7 +191,7 @@
         },
         "variants": [
           {
-            "model": "astra_6_2",
+            "model": "astra_6_3",
             "effort": "high",
             "purpose": "Folgenreicher Review über mehrere Komponenten mit schwer überprüfbaren Invarianten."
           }
@@ -260,7 +268,7 @@
         },
         "variants": [
           {
-            "model": "astra_6_2",
+            "model": "astra_6_3",
             "effort": "high",
             "purpose": "Wechselwirkungen kritischer Infrastruktur und unabhängige Recovery-Pfade bei dicht gekoppelten Diensten bewerten."
           }
@@ -371,6 +379,17 @@
           }
         ],
         "native_description": "Workspace-write Agent fuer Schreib- und Editierarbeit: Stil, Konsistenz und Abschnittsarbeit."
+      }
+    },
+    "openai_model_policy": {
+      "selection": "latest_available_per_family",
+      "verified_on": "2026-12-12",
+      "allow_legacy_fallback": false,
+      "current": {
+        "astra": "gpt-6.3-astra",
+        "sol": "gpt-6.2-sol",
+        "terra": "gpt-6.1-terra",
+        "luna": "gpt-6-luna"
       }
     }
   }
