@@ -1,0 +1,377 @@
+{
+  "schema_version": 4,
+  "role_defaults": {
+    "acceptance": [
+      "Stay within assigned scope and native permissions",
+      "Verify the requested task according to consumer project rules",
+      "Report changes, evidence and unresolved risks to the primary integrator"
+    ],
+    "tool_policy": "preserve native sandbox and separately authorized task tools; no role/model change expands rights"
+  },
+  "runtimes": {
+    "codex": {
+      "adapter": "native_codex"
+    },
+    "local_worker": {
+      "adapter": "consumer_bounded_file_job",
+      "task_modes": [
+        "analysis",
+        "artifact"
+      ]
+    }
+  },
+  "execution_profiles": {
+    "codex_session": {
+      "runtime": "codex",
+      "environment": "supported_codex_session"
+    },
+    "local_file_job": {
+      "runtime": "local_worker",
+      "environment": "explicitly_configured_execution_context"
+    }
+  },
+  "codex": {
+    "speed_modes": {
+      "standard": {
+        "service_tier": "default"
+      },
+      "fast": {
+        "service_tier": "fast",
+        "request_service_tier": "priority"
+      }
+    },
+    "default_speed_mode": "standard",
+    "models": {
+      "luna_6": {
+        "native_id": "gpt-6-luna",
+        "status": "documented",
+        "documented_efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "accessed": "2026-11-23"
+      },
+      "terra_6_1": {
+        "native_id": "gpt-6.1-terra",
+        "status": "documented",
+        "documented_efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "accessed": "2026-11-23"
+      },
+      "sol_6_2": {
+        "native_id": "gpt-6.2-sol",
+        "status": "documented",
+        "documented_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "accessed": "2026-11-23"
+      },
+      "astra_6_2": {
+        "native_id": "gpt-6.2-astra",
+        "status": "documented",
+        "documented_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "accessed": "2026-11-23"
+      }
+    },
+    "profiles": {
+      "coordinator_standard": {
+        "model": "sol_6_2",
+        "effort": "medium",
+        "purpose": "Normale Koordination mit klar begrenzten Abhängigkeiten."
+      },
+      "coordinator_deep": {
+        "model": "sol_6_2",
+        "effort": "high",
+        "purpose": "Koordination mehrerer beteiligter Komponenten mit anspruchsvoller Ursachenanalyse."
+      },
+      "quality_build": {
+        "model": "astra_6_2",
+        "effort": "max",
+        "purpose": "Ausdrücklich gewählte höchste Qualitätsstufe für einen komplexen, schwer überprüfbaren Bauauftrag."
+      },
+      "review_deep": {
+        "model": "sol_6_2",
+        "effort": "high",
+        "purpose": "Vertiefte Prüfung von Anforderungen, Nachweisen und Risiken."
+      }
+    },
+    "role_bindings": {
+      "automation_planner": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer Automationsplanung: Trigger, Idempotenz, Guardrails und Failure-Handling."
+      },
+      "ci_cd_worker": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Workspace-write Agent fuer CI/CD, GitHub Actions, Makefile, Scripts und Pre-commit."
+      },
+      "code_heavy_worker": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "astra_6_2",
+            "effort": "high",
+            "purpose": "Komplexer Umbau mit mehreren gekoppelten Schnittstellen und schwer prüfbaren Zustandsübergängen."
+          }
+        ],
+        "native_description": "Workspace-write Agent fuer schwere Implementierung, komplexe Logik und Refactorings."
+      },
+      "code_mapper": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "terra_6_1",
+            "effort": "medium",
+            "purpose": "Bildschirmbefund mit zugänglichem Screenshot zu Komponenten und Einstiegspunkten zuordnen."
+          }
+        ],
+        "native_description": "Read-only Agent fuer Repo-Erkundung: relevante Dateien, Entry Points, Tests und Risiken finden."
+      },
+      "code_medium_worker": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "variants": [
+          {
+            "model": "sol_6_2",
+            "effort": "high",
+            "purpose": "Begrenzte Änderung mit verzahnten Zuständen oder anspruchsvoller Regressionseingrenzung."
+          }
+        ],
+        "native_description": "Workspace-write Agent fuer normale Implementierung, Bugfixes und begrenzte Features."
+      },
+      "code_review_gate": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "astra_6_2",
+            "effort": "high",
+            "purpose": "Folgenreicher Review über mehrere Komponenten mit schwer überprüfbaren Invarianten."
+          }
+        ],
+        "native_description": "Lesender Code-Reviewer für Soll-Erfüllung, Blocker, Regressionen, Sicherheit und Testlücken."
+      },
+      "code_simple_worker": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "terra_6_1",
+            "effort": "medium",
+            "purpose": "Eng begrenzte UI-Korrektur anhand eines verfügbaren Bildbefunds und eines überprüfbaren Sollzustands."
+          }
+        ],
+        "native_description": "Workspace-write Agent fuer kleine Aenderungen, Boilerplate und einfache Fixes."
+      },
+      "code_test_triage": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "variants": [
+          {
+            "model": "sol_6_2",
+            "effort": "high",
+            "purpose": "Mehrere plausible Ursachen anhand widersprüchlicher Tests oder verteilter Stacktraces abgrenzen."
+          }
+        ],
+        "native_description": "Read-only Agent fuer Test- und Stacktrace-Triage: Ursache, Symptom und minimaler Fixscope."
+      },
+      "data_analyst": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Workspace-write Datenanalyse-Agent fuer reproduzierbare Skripte, Auswertungen, Tabellen und einfache Visualisierungen."
+      },
+      "data_quality_auditor": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Read-only Agent fuer Datenqualitaet: Schema, Missingness, Duplikate, Plausibilitaet und Leakage."
+      },
+      "decision_analyst": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer Entscheidungen: Optionen, Trade-offs, Risiken und Empfehlung."
+      },
+      "docs_writer": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "native_description": "Workspace-write Agent fuer Doku, README, Changelog und klare Nutzerhinweise."
+      },
+      "homelab_critical_patch_author": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Workspace-write Agent fuer kritische Homelab-Patches und Vorbereitungen, nicht fuer Live-Aenderungen."
+      },
+      "homelab_critical_planner": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "astra_6_2",
+            "effort": "high",
+            "purpose": "Wechselwirkungen kritischer Infrastruktur und unabhängige Recovery-Pfade bei dicht gekoppelten Diensten bewerten."
+          }
+        ],
+        "native_description": "Read-only Agent fuer kritische Homelab-Planung: Firewall, DNS, Proxy, Storage, Backup und IAM."
+      },
+      "homelab_inventory": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer Homelab-Inventar: Ist-Zustand aus Dateien, Outputs und Konfigurationen."
+      },
+      "homelab_light_worker": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "native_description": "Workspace-write Agent fuer leichte Homelab-Arbeiten: Doku, Templates und risikoarme Skripte."
+      },
+      "homelab_log_triage": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Read-only Agent fuer Homelab-Logs: Service- und Systemfehler einordnen."
+      },
+      "homelab_security_reviewer": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer defensive Homelab-Sicherheitspruefung: Exposition, Secrets und Rollback."
+      },
+      "homelab_service_worker": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Agent für begrenzte Homelab-Arbeiten an Compose, Ansible, Monitoring und lokaler Automatisierung, einschließlich ausdrücklich zugewiesener, gedeckter Livearbeit."
+      },
+      "long_context_summarizer": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "native_description": "Workspace-write Agent fuer Checkpoints, Task-Log und Kontextkompression bei langen Laeufen."
+      },
+      "project_planner": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer Projektplanung: Meilensteine, Abhaengigkeiten und Reihenfolge."
+      },
+      "repo_bootstrapper": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Workspace-write Agent fuer Repo-Bootstrap: Projektprofil, Struktur, Checks und erste Basis."
+      },
+      "requirements_analyst": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Read-only Agent fuer Zielklaerung: Scope, Annahmen, Risiken und Akzeptanzkriterien."
+      },
+      "research_mapper": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer Recherche-Mapping: Suchpfade, Quellenkandidaten und Evidenzplan."
+      },
+      "security_secret_scanner": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "high"
+        },
+        "native_description": "Read-only Agent fuer defensive Secret-Pruefung: Tokens, Keys, Cookies und riskante Defaults."
+      },
+      "source_reliability_reviewer": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Read-only Agent fuer Quellenbewertung: Autoritaet, Aktualitaet, Nachvollziehbarkeit und Widersprueche."
+      },
+      "writing_architect": {
+        "base": {
+          "model": "sol_6_2",
+          "effort": "medium"
+        },
+        "native_description": "Read-only Agent fuer Schreibarchitektur: Outline, Struktur und Argumentationsbogen."
+      },
+      "writing_editor": {
+        "base": {
+          "model": "luna_6",
+          "effort": "high"
+        },
+        "variants": [
+          {
+            "model": "terra_6_1",
+            "effort": "high",
+            "purpose": "Anspruchsvollere Redaktion mit besonderem Augenmerk auf natürlichen Stil und den Ton der Vorlage."
+          }
+        ],
+        "native_description": "Workspace-write Agent fuer Schreib- und Editierarbeit: Stil, Konsistenz und Abschnittsarbeit."
+      }
+    }
+  }
+}

@@ -1,8 +1,41 @@
 # Varianten und Parentprofile
 
-Generiert aus `orchestration/`. Jede Variante gehört zu einer
-[Basisrolle](ROLES.md) und bindet ihr eigenes Modell und ihren Effort.
+Die Bindungen gelten für Codex. Die [Basisrollen](ROLES.md)
+beschreiben die Aufgabe unabhängig von der Laufzeit.
 Die konkrete Verfügbarkeit hängt vom Client und vom Konto ab.
+
+## Standardbindungen
+
+| Rolle | Modell | Effort | Varianten |
+| --- | --- | --- | --- |
+| [automation_planner](../.codex/agents/automation_planner.toml) | `gpt-6.2-sol` | `high` | — |
+| [ci_cd_worker](../.codex/agents/ci_cd_worker.toml) | `gpt-6.2-sol` | `medium` | — |
+| [code_heavy_worker](../.codex/agents/code_heavy_worker.toml) | `gpt-6.2-sol` | `high` | [Varianten](#code_heavy_worker) |
+| [code_mapper](../.codex/agents/code_mapper.toml) | `gpt-6-luna` | `high` | [Varianten](#code_mapper) |
+| [code_medium_worker](../.codex/agents/code_medium_worker.toml) | `gpt-6.2-sol` | `medium` | [Varianten](#code_medium_worker) |
+| [code_review_gate](../.codex/agents/code_review_gate.toml) | `gpt-6.2-sol` | `high` | [Varianten](#code_review_gate) |
+| [code_simple_worker](../.codex/agents/code_simple_worker.toml) | `gpt-6-luna` | `high` | [Varianten](#code_simple_worker) |
+| [code_test_triage](../.codex/agents/code_test_triage.toml) | `gpt-6.2-sol` | `medium` | [Varianten](#code_test_triage) |
+| [data_analyst](../.codex/agents/data_analyst.toml) | `gpt-6.2-sol` | `medium` | — |
+| [data_quality_auditor](../.codex/agents/data_quality_auditor.toml) | `gpt-6.2-sol` | `medium` | — |
+| [decision_analyst](../.codex/agents/decision_analyst.toml) | `gpt-6.2-sol` | `high` | — |
+| [docs_writer](../.codex/agents/docs_writer.toml) | `gpt-6-luna` | `high` | — |
+| [homelab_critical_patch_author](../.codex/agents/homelab_critical_patch_author.toml) | `gpt-6.2-sol` | `high` | — |
+| [homelab_critical_planner](../.codex/agents/homelab_critical_planner.toml) | `gpt-6.2-sol` | `high` | [Varianten](#homelab_critical_planner) |
+| [homelab_inventory](../.codex/agents/homelab_inventory.toml) | `gpt-6-luna` | `high` | — |
+| [homelab_light_worker](../.codex/agents/homelab_light_worker.toml) | `gpt-6-luna` | `high` | — |
+| [homelab_log_triage](../.codex/agents/homelab_log_triage.toml) | `gpt-6.2-sol` | `medium` | — |
+| [homelab_security_reviewer](../.codex/agents/homelab_security_reviewer.toml) | `gpt-6.2-sol` | `high` | — |
+| [homelab_service_worker](../.codex/agents/homelab_service_worker.toml) | `gpt-6.2-sol` | `medium` | — |
+| [long_context_summarizer](../.codex/agents/long_context_summarizer.toml) | `gpt-6-luna` | `high` | — |
+| [project_planner](../.codex/agents/project_planner.toml) | `gpt-6.2-sol` | `high` | — |
+| [repo_bootstrapper](../.codex/agents/repo_bootstrapper.toml) | `gpt-6.2-sol` | `medium` | — |
+| [requirements_analyst](../.codex/agents/requirements_analyst.toml) | `gpt-6.2-sol` | `medium` | — |
+| [research_mapper](../.codex/agents/research_mapper.toml) | `gpt-6-luna` | `high` | — |
+| [security_secret_scanner](../.codex/agents/security_secret_scanner.toml) | `gpt-6.2-sol` | `high` | — |
+| [source_reliability_reviewer](../.codex/agents/source_reliability_reviewer.toml) | `gpt-6.2-sol` | `medium` | — |
+| [writing_architect](../.codex/agents/writing_architect.toml) | `gpt-6.2-sol` | `medium` | — |
+| [writing_editor](../.codex/agents/writing_editor.toml) | `gpt-6-luna` | `high` | [Varianten](#writing_editor) |
 
 ## Rollenvarianten
 

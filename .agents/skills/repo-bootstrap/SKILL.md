@@ -9,6 +9,7 @@ description: Use when a repo is new, sparse, or being re-founded and needs local
 
 - Use when the repository is new, mostly empty, or missing project policy and operating context.
 - Use when a local consumer repo should receive starter templates and then own them independently.
+- Do not bootstrap an actual "No Project" task without project/repository scope. The consumer AGENTS exception permits completing it without creating a repository, worktree or repository documentation.
 
 ## Inputs
 

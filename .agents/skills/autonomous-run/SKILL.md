@@ -11,11 +11,17 @@ description: Use when a task should gather required inputs and approvals early, 
    und echte Autorisierung. Bündele tatsächlich fehlende Angaben und vorhersehbare
    Entscheidungen früh; vorhandene gültige Freigaben nicht nochmals erfragen.
    Ein Analyse-/Reviewauftrag bleibt read-only. Ein konkreter
-   Implementierungsauftrag reicht ohne engeren Endpunkt bis zum prüfbereiten
-   Draft-PR; ausdrücklich freigegebener Merge bleibt nach seinen frischen
-   Gates möglich. Verfügbare Erweiterungen sind keine Aktionsfreigabe.
-3. Führe erlaubte Schritte selbstständig aus. Jede wesentliche Teilaufgabe dient
-   einem Muss-Punkt oder einer notwendigen Voraussetzung; optionale Ideen separat.
+   Implementierungsauftrag in einem Repository reicht ohne engeren Endpunkt
+   bis zum prüfbereiten Draft-PR; ausdrücklich freigegebener Merge bleibt nach seinen frischen
+   Gates möglich. Tatsächliches "No Project" nach den Consumer-AGENTS wird ohne
+   Worktree und künstliche Git-/Repo-Artefakte bis zum vereinbarten Ergebnis
+   erledigt. Verfügbare Erweiterungen sind keine Aktionsfreigabe.
+3. Führe erlaubte Schritte selbstständig bis zum vereinbarten Ende. Jede
+   wesentliche Teilaufgabe dient einem Muss-Punkt oder einer Voraussetzung.
+   Halte den tatsächlich übernommenen Issue-/Backlogumfang fest. Spätere
+   Einträge erweitern den Auftrag nicht. Für Delegation, lokale Präferenz,
+   Review und Failover gilt `budget-aware-orchestration`. Ein gedeckter
+   Modellwechsel bei lokaler Störung braucht keine eigene Freigabe.
 4. Bei längerer Arbeit genügt ein kurzer aktueller Aufgabenstand nach der
    gelieferten HANDOFF-Vorlage. Keine Pflicht zu Laufverträgen oder Spezialdateien.
 5. Behandle normale Fehler innerhalb des freigegebenen Scopes weiter. Halte

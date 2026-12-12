@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Central Agent Core definitions
+
+Sync 108 managed public definitions from Essentials commit
+`50d58d361f2bd777ac205653aa019dc9a3755cb6`, including 28 role definitions,
+the role registry, and updated configuration guidance.
+
 ## 2026-11-24 — Agent Core 3.0.1
 
 Adopt the public Agent Core configuration from Essentials 3.0.1 at
